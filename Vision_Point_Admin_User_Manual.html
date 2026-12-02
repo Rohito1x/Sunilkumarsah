@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vision Point Educational Service - Admin Portal User Manual</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 16mm 18mm 16mm;
+            @bottom-right {
+                content: counter(page);
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: 9pt;
+                color: #64748b;
+            }
+        }
+        
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.55;
+            color: #1e293b;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            page-break-after: always;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 20px 20px 20px;
+            border-top: 8px solid #D91F23;
+            border-bottom: 8px solid #102e48;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .cover-header {
+            text-align: center;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: #102e48;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 9pt;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+        }
+
+        .cover-title {
+            font-size: 28pt;
+            font-weight: 800;
+            color: #102e48;
+            margin: 0 0 10px 0;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+        }
+
+        .cover-title span {
+            color: #D91F23;
+        }
+
+        .cover-subtitle {
+            font-size: 13pt;
+            color: #475569;
+            margin: 0 0 30px 0;
+            font-weight: 500;
+        }
+
+        .cover-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: 30px auto;
+            max-width: 580px;
+        }
+
+        .cover-card-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 9.5pt;
+        }
+        .cover-card-row:last-child {
+            border-bottom: none;
+        }
+        .cover-card-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+        .cover-card-value {
+            color: #102e48;
+            font-weight: 700;
+        }
+
+        .cover-footer {
+            text-align: center;
+            font-size: 8.5pt;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+        }
+
+        /* Typography & Headings */
+        h1, h2, h3, h4 {
+            color: #102e48;
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 18pt;
+            border-bottom: 2px solid #102e48;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            page-break-after: avoid;
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #102e48;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            page-break-after: avoid;
+        }
+
+        .chapter-title {
+            font-size: 17pt;
+            font-weight: 800;
+            color: #102e48;
+            margin: 0;
+        }
+
+        .chapter-badge {
+            background: #D91F23;
+            color: #ffffff;
+            font-size: 8.5pt;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            font-size: 13pt;
+            color: #D91F23;
+            margin: 20px 0 10px 0;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 11pt;
+            color: #1e293b;
+            margin: 14px 0 8px 0;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin: 0 0 10px 0;
+            color: #334155;
+        }
+
+        .page-break {
+            page-break-after: always;
+        }
+
+        .avoid-break {
+            page-break-inside: avoid;
+        }
+
+        /* Cards & Callouts */
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            page-break-inside: avoid;
+        }
+
+        .alert-box {
+            border-left: 4px solid #102e48;
+            background: #f0f4f8;
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 14px 0;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        .alert-box.tip {
+            border-left-color: #16a34a;
+            background: #f0fdf4;
+            color: #166534;
+        }
+
+        .alert-box.warning {
+            border-left-color: #d97706;
+            background: #fffbeb;
+            color: #92400e;
+        }
+
+        .alert-box.danger {
+            border-left-color: #D91F23;
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .alert-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Step by Step */
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 16px 0;
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 36px;
+            margin-bottom: 10px;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: #102e48;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 8.5pt;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 24px;
+        }
+
+        .step-item strong {
+            color: #102e48;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 18px 0;
+            font-size: 9pt;
+            page-break-inside: avoid;
+        }
+
+        table th {
+            background: #102e48;
+            color: #ffffff;
+            text-align: left;
+            padding: 8px 12px;
+            font-weight: 700;
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: top;
+        }
+
+        table tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        /* Badges & Tags */
+        .pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 7.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pill-blue { background: #e0f2fe; color: #0369a1; }
+        .pill-green { background: #dcfce7; color: #15803d; }
+        .pill-red { background: #fee2e2; color: #b91c1c; }
+        .pill-amber { background: #fef3c7; color: #b45309; }
+
+        code {
+            background: #f1f5f9;
+            color: #D91F23;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 8.5pt;
+            font-family: Consolas, Monaco, "Courier New", monospace;
+        }
+
+        /* TOC */
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .toc-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            background: #ffffff;
+            border-left: 3px solid #102e48;
+        }
+
+        .toc-num {
+            font-size: 8pt;
+            font-weight: 800;
+            color: #D91F23;
+            text-transform: uppercase;
+        }
+
+        .toc-name {
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #102e48;
+            margin-top: 2px;
+        }
+
+        .toc-desc {
+            font-size: 8pt;
+            color: #64748b;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover-page">
+    <div class="cover-header">
+        <div class="cover-badge">Official Administration Documentation</div>
+        <h1 class="cover-title">Vision Point <span>Educational Service</span></h1>
+        <div class="cover-subtitle">Complete Administrator Portal & CMS Customization Manual</div>
+    </div>
+
+    <div class="cover-card">
+        <div class="cover-card-row">
+            <span class="cover-card-label">Portal Application:</span>
+            <span class="cover-card-value">Vision Point Management System</span>
+        </div>
+        <div class="cover-card-row">
+            <span class="cover-card-label">Admin URL Path:</span>
+            <span class="cover-card-value">/vision/dashboard.php</span>
+        </div>
+        <div class="cover-card-row">
+            <span class="cover-card-label">Default Access ID:</span>
+            <span class="cover-card-value">admin@visionpoint.edu.np</span>
+        </div>
+        <div class="cover-card-row">
+            <span class="cover-card-label">System Modules:</span>
+            <span class="cover-card-value">27 Management Panels & SEO Suite</span>
+        </div>
+        <div class="cover-card-row">
+            <span class="cover-card-label">Architecture:</span>
+            <span class="cover-card-value">PHP 8+ / PDO MySQL / Bootstrap 5.3</span>
+        </div>
+        <div class="cover-card-row">
+            <span class="cover-card-label">Edition / Release:</span>
+            <span class="cover-card-value">2026 Enterprise Edition</span>
+        </div>
+        <div class="cover-card-row">
+            <span class="cover-card-label">Headquarters:</span>
+            <span class="cover-card-value">Biratnagar, Koshi Province, Nepal</span>
+        </div>
+    </div>
+
+    <div class="cover-footer">
+        Confidential & Proprietary • Authorized Personnel Only • Est. 2070 B.S. Biratnagar, Nepal
+    </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="chapter-header">
+    <h2 class="chapter-title">Table of Contents & Quick Navigation</h2>
+    <span class="chapter-badge">Manual Index</span>
+</div>
+
+<p>This manual provides an exhaustive guide to operating, configuring, and customizing every single feature in the Vision Point Educational Service Admin Portal.</p>
+
+<div class="toc-grid">
+    <div class="toc-card">
+        <div class="toc-num">Module 01</div>
+        <div class="toc-name">Portal Access & Security</div>
+        <div class="toc-desc">Login, credentials, session management, CSRF protection.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 02</div>
+        <div class="toc-name">Dashboard & Analytics</div>
+        <div class="toc-desc">Real-time statistics, metrics counters, quick action shortcuts.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 03</div>
+        <div class="toc-name">Enrollments & Applications</div>
+        <div class="toc-desc">Student applications, status workflow, receipt proof, CSV/PDF.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 04</div>
+        <div class="toc-name">Inquiries & Lead Tracking</div>
+        <div class="toc-desc">Contact form queries, country filters, response management.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 05</div>
+        <div class="toc-name">Newsletter Subscribers</div>
+        <div class="toc-desc">Email collection lists, export to marketing platforms.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 06</div>
+        <div class="toc-name">Reviews & Testimonials</div>
+        <div class="toc-desc">Student success stories, star ratings, avatar upload & moderation.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 07</div>
+        <div class="toc-name">Staff & Education Counselors</div>
+        <div class="toc-desc">Advisory profiles, TITI/QEAC badges, live photo upload.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 08</div>
+        <div class="toc-name">Payment Receipts Verification</div>
+        <div class="toc-desc">Tuition & processing deposit proofs, slip verification.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 09</div>
+        <div class="toc-name">Partner Universities</div>
+        <div class="toc-desc">Institutions directory, NIRF/NAAC accreditations, logos.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 10</div>
+        <div class="toc-name">University PDF Brochures</div>
+        <div class="toc-desc">Official fee structure PDFs, prospectus uploads.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 11</div>
+        <div class="toc-name">Destinations & Cities</div>
+        <div class="toc-desc">Study in India hubs & abroad destination showcases.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 12</div>
+        <div class="toc-name">Course Streams & Programs</div>
+        <div class="toc-desc">Faculties (MBBS, Nursing, B.Tech) & degrees catalog.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 13</div>
+        <div class="toc-name">Guides & Articles (Blog)</div>
+        <div class="toc-desc">Articles, visa guides, category filtering, SEO slugs.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 14</div>
+        <div class="toc-name">Static Pages Content CMS</div>
+        <div class="toc-desc">Editing About Us, Contact, Why Choose Us page texts.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 15</div>
+        <div class="toc-name">Accreditations & Recognitions</div>
+        <div class="toc-desc">Trust badges (CTEVT, TITI, Ministry, UGC, INC, PCI, NMC).</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 16</div>
+        <div class="toc-name">General Site Settings</div>
+        <div class="toc-desc">Branding, theme colors, notice banner, contacts, hero video.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 17</div>
+        <div class="toc-name">Executive Leadership Desk</div>
+        <div class="toc-desc">Chairman's Perspective & Managing Director's Message & photos.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 18</div>
+        <div class="toc-name">Bank Accounts & Payment QR</div>
+        <div class="toc-desc">Company bank details, Siddhartha Bank / eSewa QR upload.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 19</div>
+        <div class="toc-name">Navigation Menu & Socials</div>
+        <div class="toc-desc">Header menu builder, dropdown links, social media channels.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 20</div>
+        <div class="toc-name">SEO Suite & 301 Redirects</div>
+        <div class="toc-desc">Meta tags, SERP preview, OpenGraph, health audit, redirects.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 21</div>
+        <div class="toc-name">Admins, Files & Audit Logs</div>
+        <div class="toc-desc">Admin user roles, media file manager, live activity logs.</div>
+    </div>
+    <div class="toc-card">
+        <div class="toc-num">Module 22</div>
+        <div class="toc-name">Troubleshooting & Best Practices</div>
+        <div class="toc-desc">Image dimensions, caching, error resolutions, security tips.</div>
+    </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CHAPTER 1: PORTAL ACCESS & SECURITY -->
+<div class="chapter-header">
+    <h2 class="chapter-title">1. Portal Access, Authentication & Security</h2>
+    <span class="chapter-badge">System Core</span>
+</div>
+
+<p>The Vision Point Admin Portal provides an enterprise-grade administration hub engineered with multi-layer security, including session validation, rate-limiting brute force protection, and automatic CSRF tokens.</p>
+
+<h3>1.1 Accessing the Portal</h3>
+<p>Open any standard web browser (Google Chrome, Microsoft Edge, Mozilla Firefox, or Safari) and navigate to the portal entry point:</p>
+<div class="card">
+    <strong>Local Development URL:</strong> <code>http://localhost/vision point/vision/</code><br>
+    <strong>Direct Dashboard Link:</strong> <code>http://localhost/vision point/vision/dashboard.php</code><br>
+    <strong>Production Live URL:</strong> <code>https://yourdomain.com/vision/</code>
+</div>
+
+<h3>1.2 Default Master Credentials</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Field</th>
+            <th>Default Value</th>
+            <th>Security Recommendation</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Administrator Email</strong></td>
+            <td><code>admin@visionpoint.edu.np</code></td>
+            <td>Keep dedicated official admin email address.</td>
+        </tr>
+        <tr>
+            <td><strong>Initial Password</strong></td>
+            <td><code>adminSecure2026!</code></td>
+            <td>Immediately change upon first login via the <strong>Admins</strong> tab.</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="alert-box warning">
+    <div class="alert-title"><i class="fa-solid fa-shield"></i> Security Notice: Brute-Force Rate Limiting</div>
+    The portal is equipped with an automated IP and credential rate-limiter. Consecutive failed login attempts will result in a temporary lockout. Ensure passwords are kept safe and change the default password immediately.
+</div>
+
+<h3>1.3 Logging Out Securely</h3>
+<p>Always end administrative sessions by clicking the <strong>Logout</strong> button located in the top-right corner of the dashboard header. This destroys the active session and regenerates CSRF tokens.</p>
+
+<!-- CHAPTER 2: DASHBOARD OVERVIEW -->
+<div class="chapter-header" style="margin-top: 25px;">
+    <h2 class="chapter-title">2. Dashboard Overview & Real-Time Intelligence</h2>
+    <span class="chapter-badge">Monitoring</span>
+</div>
+
+<p>Upon successful login, you are greeted by the <strong>Overview Panel</strong>. It provides an at-a-glance command center displaying active operations across Eastern Nepal and partner institutions.</p>
+
+<h3>2.1 Metric Stat Cards</h3>
+<div class="card">
+    <ul class="step-list">
+        <li class="step-item">
+            <span class="step-number">1</span>
+            <strong>Total Enrollments:</strong> Real-time tally of all student applications submitted through website scholarship modals and forms.
+        </li>
+        <li class="step-item">
+            <span class="step-number">2</span>
+            <strong>Pending Applications:</strong> Number of applications awaiting counselor review and documentation check.
+        </li>
+        <li class="step-item">
+            <span class="step-number">3</span>
+            <strong>Inquiries:</strong> Direct messages submitted from the contact page and student question boxes.
+        </li>
+        <li class="step-item">
+            <span class="step-number">4</span>
+            <strong>Active Counselors:</strong> Verified team members actively displayed on the website.
+        </li>
+        <li class="step-item">
+            <span class="step-number">5</span>
+            <strong>Partner Universities:</strong> Total higher-education institutions listed in the directory.
+        </li>
+    </ul>
+</div>
+
+<h3>2.2 Quick Action Shortcuts</h3>
+<p>From the Overview tab, use the quick-action shortcut buttons to jump straight into common daily tasks: adding a new university, reviewing unread inquiries, downloading enrollment data, or reviewing activity logs.</p>
+
+<div class="page-break"></div>
+
+<!-- CHAPTER 3: ENROLLMENTS & APPLICATIONS -->
+<div class="chapter-header">
+    <h2 class="chapter-title">3. Student Enrollments & Applications Manager</h2>
+    <span class="chapter-badge">Admissions</span>
+</div>
+
+<p>The <strong>Enrollments Panel</strong> handles student scholarship requests and course applications. Every time a student clicks "Apply Now" or fills the scholarship modal on the website, their data is instantly logged here.</p>
+
+<h3>3.1 Application Data Fields Captured</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Field</th>
+            <th>Description & Use</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Full Name</strong></td>
+            <td>Student's legal academic name.</td>
+        </tr>
+        <tr>
+            <td><strong>Email & Mobile</strong></td>
+            <td>Direct contact coordinates for WhatsApp updates and counseling calls.</td>
+        </tr>
+        <tr>
+            <td><strong>Target Degree Level</strong></td>
+            <td>+2 / Diploma, Bachelor's Degree, or Master's Degree.</td>
+        </tr>
+        <tr>
+            <td><strong>Faculty / Stream</strong></td>
+            <td>Chosen academic stream (e.g., Medical, Nursing, Engineering, IT, Management).</td>
+        </tr>
+        <tr>
+            <td><strong>Preferred City</strong></td>
+            <td>Target education hub (Bangalore, Delhi NCR, Punjab, Chennai, etc.).</td>
+        </tr>
+        <tr>
+            <td><strong>Application Status</strong></td>
+            <td>Workflow stage badge: <span class="pill pill-amber">Pending</span>, <span class="pill pill-blue">Under Review</span>, <span class="pill pill-green">Contacted</span>, <span class="pill pill-green">Admitted</span>, or <span class="pill pill-red">Cancelled</span>.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.2 Managing and Processing an Application</h3>
+<ul class="step-list">
+    <li class="step-item">
+        <span class="step-number">1</span>
+        <strong>Search & Filter:</strong> Use the top filter bar to filter by Status, Academic Level, Stream, or Preferred City. Use the search input to find a student by name, phone, or email.
+    </li>
+    <li class="step-item">
+        <span class="step-number">2</span>
+        <strong>Update Status:</strong> Click the edit icon (<i class="fa-solid fa-pen"></i>) on any student's row. In the modal, select their new status (e.g. from <em>Pending</em> to <em>Contacted</em>) and enter internal counseling notes. Click <strong>Update Application</strong>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">3</span>
+        <strong>Inspect Attached Receipt:</strong> If the student submitted a fee payment slip, click the document icon to preview the receipt image or PDF in full resolution.
+    </li>
+    <li class="step-item">
+        <span class="step-number">4</span>
+        <strong>Exporting Data:</strong> Click <strong>Export CSV</strong> to download a spreadsheet for Excel/Google Sheets, or click <strong>Export PDF</strong> to generate a print-ready PDF summary for executive reviews.
+    </li>
+</ul>
+
+<!-- CHAPTER 4: INQUIRIES & LEADS -->
+<div class="chapter-header" style="margin-top: 25px;">
+    <h2 class="chapter-title">4. Student Inquiries & Lead Management</h2>
+    <span class="chapter-badge">Inquiries</span>
+</div>
+
+<p>The <strong>Inquiries Panel</strong> aggregates consultation requests and messages submitted via the main Contact Us form and floating inquiry widgets.</p>
+
+<h3>4.1 Inquiry Workflow Stages</h3>
+<ul>
+    <li><span class="pill pill-red">New</span>: Incoming inquiry that has not yet been opened by an admissions counselor.</li>
+    <li><span class="pill pill-amber">In Progress</span>: Inquiry has been assigned to a counselor and documentation review is underway.</li>
+    <li><span class="pill pill-blue">Contacted</span>: Counselor has contacted the student via phone or WhatsApp.</li>
+    <li><span class="pill pill-green">Closed</span>: Consultation complete or student successfully routed to enrollment.</li>
+</ul>
+
+<h3>4.2 Reading Full Messages</h3>
+<p>Click the eye icon (<i class="fa-solid fa-eye"></i>) next to any inquiry to open the detailed modal. You can view the student's complete question, target study destination, and submission timestamp.</p>
+
+<div class="page-break"></div>
+
+<!-- CHAPTER 5: REVIEWS & SOCIAL PROOF -->
+<div class="chapter-header">
+    <h2 class="chapter-title">5. Reviews, Testimonials & Social Proof</h2>
+    <span class="chapter-badge">Reputation</span>
+</div>
+
+<p>Student testimonials are critical for building trust among prospective students and parents. This module allows you to moderate, edit, and add authentic feedback displayed on <code>index.php</code> and <code>about.php</code>.</p>
+
+<h3>5.1 Adding a New Student Testimonial</h3>
+<ul class="step-list">
+    <li class="step-item">
+        <span class="step-number">1</span>
+        Navigate to the <strong>Reviews & Feedback</strong> tab and click <strong>Add Review / Testimonial</strong>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">2</span>
+        Enter the student's <strong>Full Name</strong> and <strong>Email Address</strong>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">3</span>
+        In <strong>Course / College</strong>, enter their academic placement (e.g. <code>B.Tech CSE (SRM University)</code> or <code>B.Sc Nursing (Chandigarh University)</code>).
+    </li>
+    <li class="step-item">
+        <span class="step-number">4</span>
+        <strong>Student Avatar:</strong> Choose either:
+        <ul>
+            <li><strong>Upload Photo:</strong> Select a clear headshot (JPG, PNG, or WEBP). The image preview will update instantly.</li>
+            <li><strong>Photo URL:</strong> Or paste a direct image URL.</li>
+        </ul>
+    </li>
+    <li class="step-item">
+        <span class="step-number">5</span>
+        Select the <strong>Star Rating</strong> (default 5 Stars) and enter a compelling <strong>Headline Title</strong> and the <strong>Full Review Comment</strong>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">6</span>
+        Set Status to <strong>Approved</strong> to publish immediately to the live website, then click <strong>Save Review</strong>.
+    </li>
+</ul>
+
+<!-- CHAPTER 6: STAFF & COUNSELORS -->
+<div class="chapter-header" style="margin-top: 25px;">
+    <h2 class="chapter-title">6. Staff & Education Counselors Management</h2>
+    <span class="chapter-badge">Team CMS</span>
+</div>
+
+<p>The <strong>Staff & Counselors Panel</strong> controls the advisor cards shown in the <em>"Meet Our Certified Education Counselors"</em> section on the Homepage and the <em>"Meet Our Expert Advisory Team"</em> section on the About Us page.</p>
+
+<h3>6.1 Automatic Qualification Badges</h3>
+<p>The system automatically recognizes certifications in the <strong>Qualifications</strong> field and renders official trust badges:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Detected Keyword</th>
+            <th>Badge Rendered on Website</th>
+            <th>Meaning</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>TITI</code></td>
+            <td><span class="pill pill-red">TITI Certified</span></td>
+            <td>Training Institute for Technical Instruction (CTEVT certified).</td>
+        </tr>
+        <tr>
+            <td><code>QEAC</code></td>
+            <td><span class="pill pill-green">QEAC Certified</span></td>
+            <td>Qualified Education Agent Counselor for international visas.</td>
+        </tr>
+        <tr>
+            <td><code>British Council</code></td>
+            <td><span class="pill pill-blue">British Council Certified</span></td>
+            <td>Certified IELTS & Pearson test preparation trainer.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>6.2 Step-by-Step: Updating a Counselor's Photo & Profile</h3>
+<ul class="step-list">
+    <li class="step-item">
+        <span class="step-number">1</span>
+        Click on the <strong>Staff & Counselors</strong> tab.
+    </li>
+    <li class="step-item">
+        <span class="step-number">2</span>
+        Locate the counselor in the table and click the <strong>Edit icon</strong> (<i class="fa-solid fa-pen-to-square"></i>).
+    </li>
+    <li class="step-item">
+        <span class="step-number">3</span>
+        In the modal, inspect the <strong>Current Photo</strong> preview circle.
+    </li>
+    <li class="step-item">
+        <span class="step-number">4</span>
+        Under <strong>Upload New Photo</strong>, click <em>Browse</em> and choose a high-quality portrait photo (JPG, PNG, or WEBP). The preview circle updates immediately so you can verify the image before saving.
+    </li>
+    <li class="step-item">
+        <span class="step-number">5</span>
+        If you want to clear the photo, tick the <strong>Remove photo</strong> checkbox.
+    </li>
+    <li class="step-item">
+        <span class="step-number">6</span>
+        Update their <strong>Role / Designation</strong>, <strong>Experience (Years)</strong>, <strong>Specialization</strong> (e.g. <code>MBBS, B.Tech, Nursing</code>), direct phone number, and brief biography.
+    </li>
+    <li class="step-item">
+        <span class="step-number">7</span>
+        Toggle <strong>Active (Visible on Website)</strong> to show or hide the counselor. Click <strong>Save Changes</strong>.
+    </li>
+</ul>
+
+<div class="alert-box tip">
+    <div class="alert-title"><i class="fa-solid fa-bolt"></i> Instant Cache-Busting Technology</div>
+    The system embeds dynamic version timestamps (<code>?v=timestamp</code>) on all uploaded counselor photos. Your updates reflect on the live website immediately without needing visitors to clear their browser cache!
+</div>
+
+<div class="page-break"></div>
+
+<!-- CHAPTER 7: ACADEMIC CATALOG -->
+<div class="chapter-header">
+    <h2 class="chapter-title">7. Academic Catalog: Universities, Degrees & Cities</h2>
+    <span class="chapter-badge">Catalog CMS</span>
+</div>
+
+<p>The Academic Catalog empowers you to maintain an up-to-date repository of higher education institutions, fee schedules, course streams, and destination guides.</p>
+
+<h3>7.1 Partner Universities</h3>
+<p>Manage institutions across Bangalore, Delhi NCR, Punjab, and other hubs. In the <strong>Partner Universities</strong> tab, you can:</p>
+<ul>
+    <li><strong>Add New University:</strong> Provide University Name, Location City, Country, Official Website, and Description.</li>
+    <li><strong>Accreditation Badges:</strong> Enter the NAAC Grade (e.g., <code>A++</code>, <code>A+</code>) and NIRF Ranking (e.g., <code>Top 50</code>).</li>
+    <li><strong>Tuition Estimations:</strong> Enter Average Annual Fee Range (e.g., <code>INR 1.5L - 3.5L / Year</code>).</li>
+    <li><strong>Featured Switch:</strong> Check "Featured" to spotlight the institution in the homepage university slider.</li>
+</ul>
+
+<h3>7.2 Uploading University PDF Brochures</h3>
+<p>Official prospectus documents and fee cards can be hosted directly on your server:</p>
+<ul class="step-list">
+    <li class="step-item">
+        <span class="step-number">1</span>
+        Navigate to <strong>Academic Content &gt; University PDFs</strong>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">2</span>
+        Click <strong>Upload University PDF</strong>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">3</span>
+        Select the associated Partner University from the dropdown list.
+    </li>
+    <li class="step-item">
+        <span class="step-number">4</span>
+        Enter a clear document title (e.g., <code>SRM University 2026 Fee Structure & Scholarship Matrix</code>).
+    </li>
+    <li class="step-item">
+        <span class="step-number">5</span>
+        Upload the PDF document (max 20MB). Students will be able to download it directly from the university's detail page.
+    </li>
+</ul>
+
+<h3>7.3 Destinations & Education Hubs</h3>
+<p>Manage the cities showcased under <strong>Destinations / Cities</strong> (e.g., Bangalore, Delhi NCR, Dehradun, Pune, Punjab). You can upload a landmark cover photo, specify the number of partner institutions in that city, and write a summary of hostel and transit facilities for Nepali students.</p>
+
+<h3>7.4 Course Streams & Available Degree Programs</h3>
+<p>Configure academic disciplines in the <strong>Course Streams</strong> panel (Medical, Engineering, Nursing, Management) and specific degree titles in <strong>Available Programs</strong> (e.g., <code>B.Tech Artificial Intelligence</code>, <code>B.Sc Medical Lab Technology</code>, <code>MBBS Direct Admission</code>) with eligibility rules and course duration.</p>
+
+<!-- CHAPTER 8: GUIDES & BLOG POSTS -->
+<div class="chapter-header" style="margin-top: 25px;">
+    <h2 class="chapter-title">8. Guides, Blog Posts & Knowledge Base</h2>
+    <span class="chapter-badge">Content Marketing</span>
+</div>
+
+<p>The <strong>Guides & Blog Posts Panel</strong> manages educational articles that drive organic Google search traffic and inform students regarding visas, eligibility, and entrance examinations.</p>
+
+<h3>8.1 Article Configuration Elements</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Field</th>
+            <th>Best Practice & Recommendation</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Article Title</strong></td>
+            <td>Use clear, descriptive titles (e.g., <em>Complete Guide to MBBS Admission in India for Nepali Students 2026</em>).</td>
+        </tr>
+        <tr>
+            <td><strong>URL Slug</strong></td>
+            <td>SEO-friendly lowercase hyphenated text (e.g., <code>mbbs-admission-india-nepal-guide</code>).</td>
+        </tr>
+        <tr>
+            <td><strong>Category</strong></td>
+            <td>Classify under <em>Study in India</em>, <em>Visa Compliance</em>, <em>Scholarships</em>, or <em>Test Prep</em>.</td>
+        </tr>
+        <tr>
+            <td><strong>Featured Image</strong></td>
+            <td>Upload a crisp 1200x630px JPG or WEBP image for social media sharing cards.</td>
+        </tr>
+        <tr>
+            <td><strong>SEO Meta Fields</strong></td>
+            <td>Customize specific Meta Title and Meta Description for Google search ranking.</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<!-- CHAPTER 9: GENERAL SITE SETTINGS -->
+<div class="chapter-header">
+    <h2 class="chapter-title">9. General Site Settings & Full Customization</h2>
+    <span class="chapter-badge">Settings CMS</span>
+</div>
+
+<p>The <strong>General Site Settings Panel</strong> gives you complete control over site branding, theme colors, emergency notification banners, phone numbers, hero videos, and leadership messages without editing code.</p>
+
+<h3>9.1 Branding & Logo Management</h3>
+<ul>
+    <li><strong>Site Name & Title:</strong> Update the company name and browser title bar text.</li>
+    <li><strong>Site Logo Upload:</strong> Upload your company logo (recommended: transparent PNG, ~250x70px). The active file path is displayed for verification.</li>
+    <li><strong>Favicon Upload:</strong> Upload a square 32x32px or 64x64px icon displayed in browser tabs.</li>
+</ul>
+
+<h3>9.2 Live Theme Color Palette Customization</h3>
+<p>Vision Point features dynamic CSS variable injection. Changing color codes here updates the entire website instantly:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Setting Key</th>
+            <th>Default Value</th>
+            <th>Impact on Website</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Primary Color</strong></td>
+            <td><code>#102e48</code></td>
+            <td>Top navbar, primary buttons, headings, card borders.</td>
+        </tr>
+        <tr>
+            <td><strong>Primary Light</strong></td>
+            <td><code>#1e40af</code></td>
+            <td>Active menu items, gradient highlights, sub-banners.</td>
+        </tr>
+        <tr>
+            <td><strong>Secondary Color</strong></td>
+            <td><code>#D91F23</code></td>
+            <td>Call-to-action buttons, danger badges, phone icons, key accents.</td>
+        </tr>
+        <tr>
+            <td><strong>Secondary Hover</strong></td>
+            <td><code>#b91c1c</code></td>
+            <td>Hover animation state on buttons and interactive pills.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>9.3 Top Announcement / Emergency Notification Banner</h3>
+<p>Display an urgent announcement at the very top of every page (e.g., <em>"Admissions Open for 2026 Batch - Scholarships Up to 100%"</em>):</p>
+<ul class="step-list">
+    <li class="step-item">
+        <span class="step-number">1</span>
+        Scroll to <strong>Site Notification Banner</strong> in Site Settings.
+    </li>
+    <li class="step-item">
+        <span class="step-number">2</span>
+        Toggle <strong>Enable Banner</strong> to <em>Yes</em>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">3</span>
+        Choose a <strong>Banner Background Color</strong> (default: <code>#D91F23</code> crimson red).
+    </li>
+    <li class="step-item">
+        <span class="step-number">4</span>
+        Enter the <strong>Notice Title</strong> and <strong>Notice Message</strong> text.
+    </li>
+    <li class="step-item">
+        <span class="step-number">5</span>
+        Enter a <strong>Notice Button Link</strong> (e.g. <code>contact.php</code> or scholarship application form). Click <strong>Save Settings</strong>.
+    </li>
+</ul>
+
+<h3>9.4 Contact Phone, WhatsApp & Office Details</h3>
+<ul>
+    <li><strong>Contact Phone:</strong> Enter your office telephone numbers. Separate multiple lines with a slash (e.g. <code>+977 9807765812 / 021-574892</code>). This dynamically updates the header button, footer, and call links.</li>
+    <li><strong>WhatsApp Hotline:</strong> Enter your 10-digit WhatsApp number (e.g., <code>9807765812</code>) to drive one-click WhatsApp chat leads.</li>
+    <li><strong>Office Location & Google Maps:</strong> Update physical address in Biratnagar and paste the Google Maps embed <code>&lt;iframe&gt;</code>.</li>
+</ul>
+
+<h3>9.5 Hero Section: Background Video or Image</h3>
+<p>Customize the first section visitors see on the homepage:</p>
+<ul>
+    <li><strong>Hero Title & Subtitle:</strong> Edit main promotional slogans.</li>
+    <li><strong>Hero Video Upload:</strong> Upload high-definition MP4 or WebM video background (up to 100MB) to make the homepage dynamic and modern.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- CHAPTER 10: EXECUTIVE LEADERSHIP -->
+<div class="chapter-header">
+    <h2 class="chapter-title">10. Executive Leadership Messages & Photos</h2>
+    <span class="chapter-badge">Leadership CMS</span>
+</div>
+
+<p>Located within the <strong>Site Settings</strong> tab, the <em>Executive Leadership Section</em> governs the Chairman's and Managing Director's messages displayed prominently on the About Us page.</p>
+
+<h3>10.1 Customizing Chairman & Managing Director Profiles</h3>
+<div class="card">
+    <p>Both leadership sections share identical powerful customization fields:</p>
+    <ul>
+        <li><strong>Full Name & Official Title:</strong> (e.g. <em>Chairman's Perspective</em> or <em>Managing Director</em>).</li>
+        <li><strong>Badge Text:</strong> Custom ribbon label (e.g., <em>Chairman Say • अध्यक्षको भनाइ</em>).</li>
+        <li><strong>Inspirational Quote / Motto:</strong> Highlighted quote in large styled font.</li>
+        <li><strong>Full Executive Message:</strong> Complete personal message to students and parents.</li>
+        <li><strong>Executive Portrait Photo:</strong> Upload a formal portrait (JPG, PNG, or WEBP) with instant live preview. Use the <em>Reset photo</em> toggle if you wish to restore the default image.</li>
+    </ul>
+</div>
+
+<!-- CHAPTER 11: BANK ACCOUNTS & PAYMENT QR -->
+<div class="chapter-header" style="margin-top: 25px;">
+    <h2 class="chapter-title">11. Bank Accounts & Digital Payment QR</h2>
+    <span class="chapter-badge">Finance</span>
+</div>
+
+<p>The <strong>Bank Accounts & Payment QR Panel</strong> ensures students can transfer application and tuition fees safely through authorized banking channels.</p>
+
+<h3>11.1 Adding Company Bank Accounts</h3>
+<ul class="step-list">
+    <li class="step-item">
+        <span class="step-number">1</span>
+        Click <strong>Add Bank Account</strong>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">2</span>
+        Enter the <strong>Bank Name</strong> (e.g. <em>Siddhartha Bank Ltd.</em> or <em>Nabil Bank</em>).
+    </li>
+    <li class="step-item">
+        <span class="step-number">3</span>
+        Enter <strong>Account Name</strong> (e.g. <code>Vision Point Educational Service Pvt. Ltd.</code>) and <strong>Account Number</strong>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">4</span>
+        Specify the <strong>Branch Name</strong> (e.g. <em>Biratnagar Main Branch</em>) and <strong>SWIFT Code</strong> for foreign transfers.
+    </li>
+    <li class="step-item">
+        <span class="step-number">5</span>
+        Upload the official Bank Logo image and click <strong>Save Bank Account</strong>.
+    </li>
+</ul>
+
+<h3>11.2 Digital Payment QR Code (eSewa / Khalti / Mobile Banking)</h3>
+<p>Under the QR settings card:</p>
+<ul>
+    <li>Toggle <strong>Enable Payment QR</strong> to active.</li>
+    <li>Upload your high-resolution scanner QR code image (JPG/PNG).</li>
+    <li>Provide instructions (e.g., <em>"Mention Student Name and Contact in the payment remarks"</em>).</li>
+</ul>
+
+<!-- CHAPTER 12: NAVIGATION MENU BUILDER -->
+<div class="chapter-header" style="margin-top: 25px;">
+    <h2 class="chapter-title">12. Navigation Menu Builder & Social Links</h2>
+    <span class="chapter-badge">Navigation</span>
+</div>
+
+<p>The <strong>Navigation Menu Panel</strong> empowers you to adjust the website header menu without touching PHP or HTML:</p>
+<ul>
+    <li><strong>Add Top-Level Items:</strong> Create main navbar links (e.g. <em>Home, About, Study in India, Courses, Contact</em>).</li>
+    <li><strong>Create Dropdown Menus:</strong> Set a Parent Menu item to group links into clean dropdown menus.</li>
+    <li><strong>Display Order:</strong> Change the sequence numbers (1, 2, 3...) to rearrange menu order.</li>
+    <li><strong>Visibility Toggle:</strong> Instantly show or hide specific menu links with one click.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- CHAPTER 13: SEO MASTER SUITE -->
+<div class="chapter-header">
+    <h2 class="chapter-title">13. SEO Master Suite & Search Engine Dominance</h2>
+    <span class="chapter-badge">SEO Tools</span>
+</div>
+
+<p>Vision Point is built with an integrated Search Engine Optimization suite to ensure top organic rankings on Google for queries like <em>"Best consultancy in Biratnagar for Study in India"</em>.</p>
+
+<h3>13.1 Page-by-Page SERP Optimizer</h3>
+<p>Navigate to <strong>SEO Tools &gt; SEO Manager (SERP)</strong>. Select any page from the dropdown menu (e.g. <code>index.php</code>, <code>about.php</code>, <code>courses.php</code>, <code>contact.php</code>):</p>
+<table>
+    <thead>
+        <tr>
+            <th>SEO Field</th>
+            <th>Ideal Length</th>
+            <th>Description & Recommendation</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Meta Title</strong></td>
+            <td>50 - 60 Chars</td>
+            <td>Page headline displayed as the blue clickable link on Google search results. Include primary target keyword and brand name.</td>
+        </tr>
+        <tr>
+            <td><strong>Meta Description</strong></td>
+            <td>140 - 160 Chars</td>
+            <td>Compelling snippet displayed under the title on Google. Include clear call to action.</td>
+        </tr>
+        <tr>
+            <td><strong>Meta Keywords</strong></td>
+            <td>5 - 10 Phrases</td>
+            <td>Comma-separated search phrases (e.g., <code>study in india, mbbs admission nepal, biratnagar consultancy</code>).</td>
+        </tr>
+        <tr>
+            <td><strong>OpenGraph (OG) Image</strong></td>
+            <td>1200 x 630 px</td>
+            <td>Thumbnail preview displayed when your link is shared on WhatsApp, Facebook, or LinkedIn.</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="card">
+    <strong>Interactive Google SERP Preview Card:</strong>
+    As you type your Meta Title and Meta Description, the live Google search preview card at the top of the panel updates in real time, showing you exactly how your page will appear to searchers!
+</div>
+
+<h3>13.2 Automated SEO Diagnostic Audit</h3>
+<p>Click on <strong>SEO Diagnostic Audit</strong> to run an automated diagnostic crawler on your website. It verifies:</p>
+<ul>
+    <li>Presence of unique <code>&lt;title&gt;</code> and <code>&lt;meta description&gt;</code> tags.</li>
+    <li>Existence of <code>robots.txt</code> and valid XML sitemap (<code>sitemap.xml</code>).</li>
+    <li>Single H1 tag rule per page.</li>
+    <li>Image <code>alt</code> accessibility tags.</li>
+    <li>SSL HTTPS security encryption status.</li>
+</ul>
+
+<h3>13.3 301 URL Redirects Manager</h3>
+<p>Prevent broken links and 404 errors when moving or renaming pages. Under <strong>301 Redirects Manager</strong>, you can map an old URL (e.g. <code>/old-study-abroad.html</code>) directly to the new target page (e.g. <code>/destinations.php</code>) with a permanent 301 header.</p>
+
+<!-- CHAPTER 14: ADMIN USERS & AUDIT LOGS -->
+<div class="chapter-header" style="margin-top: 25px;">
+    <h2 class="chapter-title">14. Administrator Accounts, File Manager & Logs</h2>
+    <span class="chapter-badge">Administration</span>
+</div>
+
+<h3>14.1 Managing Administrator Accounts</h3>
+<ul class="step-list">
+    <li class="step-item">
+        <span class="step-number">1</span>
+        Navigate to the <strong>Admins</strong> tab.
+    </li>
+    <li class="step-item">
+        <span class="step-number">2</span>
+        <strong>Add New Admin:</strong> Fill in the email address and a strong password (minimum 8 characters, combining uppercase, lowercase, numbers, and symbols). Click <strong>Create Admin</strong>.
+    </li>
+    <li class="step-item">
+        <span class="step-number">3</span>
+        <strong>Edit or Change Password:</strong> Click the edit icon to change your login email or set a fresh password. The system automatically hashes all passwords using PHP's secure <code>bcrypt</code> algorithm.
+    </li>
+</ul>
+
+<h3>14.2 Media File Manager</h3>
+<p>The <strong>File Manager</strong> displays all media stored in the <code>uploads/</code> directory. You can inspect file sizes, view upload dates, preview images, and delete unused legacy files safely.</p>
+
+<h3>14.3 Activity & Audit Logs</h3>
+<p>The <strong>Logs</strong> tab keeps a tamper-resistant record of every action performed in the admin panel: which administrator logged in, when an application was updated, what settings were saved, and the originating IP address.</p>
+
+<div class="page-break"></div>
+
+<!-- CHAPTER 15: BEST PRACTICES & TROUBLESHOOTING -->
+<div class="chapter-header">
+    <h2 class="chapter-title">15. Best Practices, Image Specs & Troubleshooting</h2>
+    <span class="chapter-badge">Pro Guide</span>
+</div>
+
+<h3>15.1 Recommended Image Dimensions & Formats</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Image Element</th>
+            <th>Recommended Dimensions</th>
+            <th>Recommended Format</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Website Main Logo</strong></td>
+            <td>250 x 70 px</td>
+            <td>PNG (Transparent)</td>
+            <td>Keep margins tight around logo graphic.</td>
+        </tr>
+        <tr>
+            <td><strong>Favicon</strong></td>
+            <td>64 x 64 px</td>
+            <td>PNG or ICO</td>
+            <td>Square icon representing brand emblem.</td>
+        </tr>
+        <tr>
+            <td><strong>Staff / Counselor Avatar</strong></td>
+            <td>500 x 500 px</td>
+            <td>JPG or WEBP</td>
+            <td>1:1 square ratio, clear professional headshot.</td>
+        </tr>
+        <tr>
+            <td><strong>Student Review Avatar</strong></td>
+            <td>200 x 200 px</td>
+            <td>JPG or WEBP</td>
+            <td>Square crop, friendly student photo.</td>
+        </tr>
+        <tr>
+            <td><strong>Hero Banner / Video</strong></td>
+            <td>1920 x 1080 px</td>
+            <td>MP4, WebM or WEBP</td>
+            <td>Compress video to under 30MB for fast loading.</td>
+        </tr>
+        <tr>
+            <td><strong>University Logo</strong></td>
+            <td>200 x 200 px</td>
+            <td>PNG (Transparent)</td>
+            <td>Clean official university emblem.</td>
+        </tr>
+        <tr>
+            <td><strong>Blog / Guide Featured Image</strong></td>
+            <td>1200 x 630 px</td>
+            <td>JPG or WEBP</td>
+            <td>Optimal standard for Google Discover & WhatsApp cards.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>15.2 Troubleshooting Frequently Asked Questions</h3>
+
+<div class="card">
+    <strong style="color: #102e48;">Q1: I uploaded a new photo or banner, but the website still displays the old image. Why?</strong>
+    <p style="margin-top: 6px; font-size: 9pt;">
+        <strong>Resolution:</strong> Modern browsers cache images heavily. Press <code>Ctrl + F5</code> (Windows) or <code>Cmd + Shift + R</code> (Mac) to perform a hard refresh. The system's built-in cache-busting feature automatically refreshes the image for new visitors.
+    </p>
+</div>
+
+<div class="card">
+    <strong style="color: #102e48;">Q2: File upload fails with "File exceeds server upload size limit".</strong>
+    <p style="margin-top: 6px; font-size: 9pt;">
+        <strong>Resolution:</strong> In your XAMPP or cPanel <code>php.ini</code> configuration, ensure <code>upload_max_filesize</code> and <code>post_max_size</code> are set to at least <code>20M</code>. Compress oversized images before uploading.
+    </p>
+</div>
+
+<div class="card">
+    <strong style="color: #102e48;">Q3: How do I change the phone number in the website header?</strong>
+    <p style="margin-top: 6px; font-size: 9pt;">
+        <strong>Resolution:</strong> Go to <strong>Site Settings &gt; Contact Phone</strong>. Enter your phone number (e.g. <code>+977 9807765812</code>) and click Save Settings. This automatically updates both the header dial button and the footer!
+    </p>
+</div>
+
+<div class="card">
+    <strong style="color: #102e48;">Q4: How do I run database migrations or updates safely?</strong>
+    <p style="margin-top: 6px; font-size: 9pt;">
+        <strong>Resolution:</strong> Navigate to <code>http://localhost/vision point/vision/update_schema.php</code>. This automated script inspects all database tables (enrollments, staff, universities, reviews, settings) and ensures all required columns and default data exist without overwriting your existing records.
+    </p>
+</div>
+
+<div style="margin-top: 30px; text-align: center; border-top: 2px solid #102e48; padding-top: 20px;">
+    <h3 style="color: #102e48; margin-bottom: 5px;">Vision Point Educational Service</h3>
+    <p style="font-size: 8.5pt; color: #64748b; margin: 0;">
+        Main Office: Main Road, Biratnagar, Morang, Koshi Province, Nepal • Phone: +977 9807765812 • Email: info@visionpoint.edu.np<br>
+        <em>Empowering Nepalese Scholars with Integrity, Transparency & Academic Excellence Since 2070 B.S.</em>
+    </p>
+</div>
+
+</body>
+</html>

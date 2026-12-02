@@ -285,7 +285,9 @@ if (empty($aboutReviews)) {
 
         <?php
         $chRawPhoto = !empty($siteSettings['chairman_photo']) ? $siteSettings['chairman_photo'] : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80';
-        $chPhoto = (strpos($chRawPhoto, 'http') === 0 || strpos($chRawPhoto, '/') === 0) ? $chRawPhoto : ($basePath . $chRawPhoto);
+        $chLocalFile = __DIR__ . '/' . ltrim($chRawPhoto, '/');
+        $chBust = (strpos($chRawPhoto, 'http') !== 0 && file_exists($chLocalFile)) ? '?v=' . filemtime($chLocalFile) : '';
+        $chPhoto = ((strpos($chRawPhoto, 'http') === 0) ? $chRawPhoto : ($basePath . ltrim($chRawPhoto, '/'))) . $chBust;
 
         $chName = !empty($siteSettings['chairman_name']) ? $siteSettings['chairman_name'] : "Chairman's Perspective";
         $chSubtitle = !empty($siteSettings['chairman_subtitle']) ? $siteSettings['chairman_subtitle'] : "Vision Point Educational Service (Est. 2070 B.S.)";
@@ -296,7 +298,9 @@ if (empty($aboutReviews)) {
         $chMessage = !empty($siteSettings['chairman_message']) ? $siteSettings['chairman_message'] : null;
 
         $dirRawPhoto = !empty($siteSettings['director_photo']) ? $siteSettings['director_photo'] : 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&auto=format&fit=crop&q=80';
-        $dirPhoto = (strpos($dirRawPhoto, 'http') === 0 || strpos($dirRawPhoto, '/') === 0) ? $dirRawPhoto : ($basePath . $dirRawPhoto);
+        $dirLocalFile = __DIR__ . '/' . ltrim($dirRawPhoto, '/');
+        $dirBust = (strpos($dirRawPhoto, 'http') !== 0 && file_exists($dirLocalFile)) ? '?v=' . filemtime($dirLocalFile) : '';
+        $dirPhoto = ((strpos($dirRawPhoto, 'http') === 0) ? $dirRawPhoto : ($basePath . ltrim($dirRawPhoto, '/'))) . $dirBust;
 
         $dirName = !empty($siteSettings['director_name']) ? $siteSettings['director_name'] : "Managing Director";
         $dirSubtitle = !empty($siteSettings['director_subtitle']) ? $siteSettings['director_subtitle'] : "Vision Point Educational Service (Est. 2070 B.S.)";
@@ -499,7 +503,9 @@ if (empty($aboutReviews)) {
         <div class="row g-4">
             <?php foreach ($teamMembers as $member): 
                 $mRawPhoto = !empty($member['photo']) ? $member['photo'] : 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80';
-                $mPhoto = (strpos($mRawPhoto, 'http') === 0 || strpos($mRawPhoto, '/') === 0) ? $mRawPhoto : ($basePath . $mRawPhoto);
+                $localStaffFile = __DIR__ . '/' . ltrim($mRawPhoto, '/');
+                $staffBust = (strpos($mRawPhoto, 'http') !== 0 && file_exists($localStaffFile)) ? '?v=' . filemtime($localStaffFile) : '';
+                $mPhoto = ((strpos($mRawPhoto, 'http') === 0) ? $mRawPhoto : ($basePath . ltrim($mRawPhoto, '/'))) . $staffBust;
                 $isTiti = stripos($member['qualification'] ?? '', 'TITI') !== false;
                 $isQeac = stripos($member['qualification'] ?? '', 'QEAC') !== false;
                 $isBritishCouncil = stripos($member['qualification'] ?? '', 'British Council') !== false;

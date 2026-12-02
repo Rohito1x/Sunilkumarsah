@@ -589,6 +589,43 @@ try {
         echo "Seeded default reviews.<br>\n";
     }
 
+    // Create team_members table
+    $pdo->exec("CREATE TABLE IF NOT EXISTS `team_members` (
+        `id` INT AUTO_INCREMENT PRIMARY KEY,
+        `name` VARCHAR(150) NOT NULL,
+        `role` VARCHAR(150) NOT NULL,
+        `department` VARCHAR(100) NOT NULL DEFAULT 'Advisory',
+        `qualification` VARCHAR(255) DEFAULT NULL,
+        `specialization` VARCHAR(255) DEFAULT NULL,
+        `bio` TEXT DEFAULT NULL,
+        `experience_years` INT DEFAULT 5,
+        `email` VARCHAR(150) DEFAULT 'info@visionpoint.edu.np',
+        `phone` VARCHAR(50) DEFAULT '+977 9807765812',
+        `photo` VARCHAR(255) DEFAULT NULL,
+        `display_order` INT DEFAULT 0,
+        `is_active` TINYINT DEFAULT 1,
+        `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
+    echo "Table `team_members` created or verified.<br>\n";
+
+    // Seed default team members if empty
+    $tmCount = $pdo->query("SELECT COUNT(*) FROM team_members")->fetchColumn();
+    if ($tmCount == 0) {
+        $defaultStaff = [
+            [1, 'Roshni Bhattarai', 'Chief Counseling Officer & Senior Advisor', 'Study in India', 'TITI Certified Senior Counselor (CTEVT) | M.A. Counseling Psychology', 'MBBS, B.Tech CSE, B.Sc Nursing & Merit Scholarships', 'Over 10 years of steadfast commitment advising students across eastern Nepal for admissions into premier universities across Bangalore, Delhi NCR, and Punjab.', 10, 'roshni@visionpoint.edu.np', '+977 9807765812', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80', 1, 1],
+            [2, 'Suresh K. Nepal', 'Head of Study Abroad & Visa Compliance', 'Study Abroad', 'Certified Qualified Education Agent Counselor (QEAC) | MBA', 'Australia Genuine Student (GS), UK CAS, USA F-1 & Canada SDS Visas', 'Certified international education specialist with 8+ years guiding students through complex financial documentation, GTE compliance, and visa approvals.', 8, 'suresh@visionpoint.edu.np', '+977 9807765812', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80', 2, 1],
+            [3, 'Pooja Regmi', 'Director of Healthcare & Allied Science Admissions', 'Study in India', 'TITI Certified Education Counselor | B.Sc Nursing, M.Sc Health Admin', 'B.Sc Nursing, B.Pharm, Paramedical & Council Equivalencies (NMC/NNC/NPC)', 'Clinical education specialist auditing hospital bed capacities, clinical internship rotations, and council accreditations (INC, PCI, NMC) for Nepalese scholars.', 7, 'pooja@visionpoint.edu.np', '+977 9807765812', 'https://images.unsplash.com/photo-1594824813511-193e819b1388?w=500&auto=format&fit=crop&q=80', 3, 1],
+            [4, 'Amit Shrestha', 'Head of Test Preparation & English Department', 'Test Preparation', 'British Council & Pearson Certified Master Trainer | M.A. English Literature', 'IELTS 8.5 Band Coach, PTE 80+ Specialist, CEE & SAT Verbal', 'Has mentored over 2,000+ students in Biratnagar with personalized performance feedback, computerized mock lab drills, and score guarantee strategies.', 9, 'amit@visionpoint.edu.np', '+977 9807765812', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80', 4, 1],
+            [5, 'Anil Kumar Jha', 'Senior Admissions & University Liaison Officer', 'Admissions & Scholarships', 'TITI Certified Education Counselor | BBA, PGD Educational Management', 'Direct University Offer Letters, Fee Waivers & Institutional Grants', 'Direct liaison with 80+ partner university admissions directorates ensuring swift provisional offers, fee transparency, and zero middlemen interference.', 6, 'anil@visionpoint.edu.np', '+977 9807765812', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=80', 5, 1],
+            [6, 'Sunita Thapa', 'Student Welfare & Pre-Departure Coordinator', 'Student Care', 'B.A. Social Work & Student Welfare Specialist', 'Campus Hostels, Guardian Support & Border Transit Protocols', 'Coordinates student hostel bookings (with separate wings and Nepali food), border documentation compliance, and remains a direct contact for parents.', 5, 'sunita@visionpoint.edu.np', '+977 9807765812', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80', 6, 1]
+        ];
+        $stmtTmSeed = $pdo->prepare("INSERT INTO `team_members` (`id`, `name`, `role`, `department`, `qualification`, `specialization`, `bio`, `experience_years`, `email`, `phone`, `photo`, `display_order`, `is_active`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        foreach ($defaultStaff as $st) {
+            $stmtTmSeed->execute($st);
+        }
+        echo "Seeded default team members.<br>\n";
+    }
+
     // Ensure Reviews link exists in navigation_menu
     $navCheck = $pdo->query("SELECT COUNT(*) FROM navigation_menu WHERE url = 'reviews.php'")->fetchColumn();
     if ($navCheck == 0) {
@@ -641,6 +678,11 @@ try {
         }
         echo "Seeded accreditations table.<br>\n";
     }
+
+    // Ensure student_placements table exists and is seeded
+    require_once __DIR__ . '/includes/placements_data.php';
+    ensurePlacementsSchema($pdo);
+    echo "Table `student_placements` created or verified.<br>\n";
 
     echo "<h3>All Schema and Data Seeding Completed Successfully!</h3>\n";
 

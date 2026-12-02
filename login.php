@@ -25,7 +25,7 @@ if ($isAlreadyLoggedIn && $_SERVER['REQUEST_METHOD'] !== 'POST') {
     if (!headers_sent()) {
         header('Cache-Control: private, no-cache, no-store, must-revalidate');
     }
-    header('Location: /vision/dashboard.php');
+    header('Location: ' . appUrl('vision/dashboard.php'));
     exit;
 }
 
@@ -111,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if (!headers_sent()) {
                         header('Cache-Control: private, no-cache, no-store, must-revalidate');
                     }
-                    header('Location: /vision/dashboard.php');
+                    header('Location: ' . appUrl('vision/dashboard.php'));
                     exit;
                 }
             } catch (PDOException $e) {

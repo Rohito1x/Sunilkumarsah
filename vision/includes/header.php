@@ -39,7 +39,7 @@ if (!$isAdmin) {
     if (!headers_sent()) {
         header('Cache-Control: private, no-cache, no-store, must-revalidate');
     }
-    header('Location: /login.php?reauth=1');
+    header('Location: ' . (function_exists('appUrl') ? appUrl('login.php?reauth=1') : '../login.php?reauth=1'));
     exit;
 }
 ?>
@@ -131,12 +131,14 @@ if (!$isAdmin) {
         </div>
         <nav class="sidebar-menu flex-grow-1">
             <a class="active" href="dashboard.php"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a href="dashboard.php?tab=placements"><i class="fa-solid fa-user-graduate text-info"></i>Student Placements</a>
             <a href="dashboard.php?tab=seo-pages"><i class="fa-solid fa-magnifying-glass text-warning"></i>SEO Manager</a>
             <a href="dashboard.php?tab=seo-audit"><i class="fa-solid fa-stethoscope text-success"></i>SEO Audit</a>
             <a href="dashboard.php?tab=seo-redirects"><i class="fa-solid fa-arrow-turn-down text-info"></i>301 Redirects</a>
             <a href="../index.php" target="_blank"><i class="fa-solid fa-globe"></i>View Live Site</a>
             <a href="../sitemap.xml" target="_blank"><i class="fa-solid fa-sitemap text-warning"></i>View Sitemap</a>
             <a href="../robots.txt" target="_blank"><i class="fa-solid fa-robot text-danger"></i>View Robots.txt</a>
+            <a href="export_csv.php?type=placements" target="_blank"><i class="fa-solid fa-file-csv text-info"></i>Export Placements</a>
             <a href="export_csv.php?type=enrollments" target="_blank"><i class="fa-solid fa-file-csv"></i>Export Enrollments</a>
             <a href="export_csv.php?type=inquiries" target="_blank"><i class="fa-solid fa-file-csv"></i>Export Inquiries</a>
             <a href="export_csv.php?type=subscribers" target="_blank"><i class="fa-solid fa-file-csv"></i>Export Subscribers</a>

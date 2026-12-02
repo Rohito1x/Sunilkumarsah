@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/includes/placements_data.php';
 
 // Auth check with dual-layer fallback
 if (!isset($_SESSION['admin_id']) || (int)$_SESSION['admin_id'] <= 0) {
@@ -12,7 +13,7 @@ if (!isset($_SESSION['admin_id']) || (int)$_SESSION['admin_id'] <= 0) {
     if (!headers_sent()) {
         header('Cache-Control: private, no-cache, no-store, must-revalidate');
     }
-    header('Location: /login.php?reauth=1');
+    header('Location: ' . appUrl('login.php?reauth=1'));
     exit;
 }
 
@@ -50,7 +51,16 @@ function handleFileUpload($fileKey, $prefix = 'img_') {
     }
     
     if ($_FILES[$fileKey]['error'] !== UPLOAD_ERR_OK) {
-        throw new Exception('File upload error: ' . $_FILES[$fileKey]['error']);
+        $err = $_FILES[$fileKey]['error'];
+        $maxSizeStr = ini_get('upload_max_filesize') ?: '2M';
+        if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
+            throw new Exception("File upload failed: Image exceeds server upload size limit ($maxSizeStr). Please compress or choose a smaller image.");
+        } elseif ($err === UPLOAD_ERR_PARTIAL) {
+            throw new Exception("File upload failed: File was only partially uploaded. Please try again.");
+        } elseif ($err === UPLOAD_ERR_NO_TMP_DIR || $err === UPLOAD_ERR_CANT_WRITE) {
+            throw new Exception("File upload failed: Server disk or temporary folder permission error.");
+        }
+        throw new Exception('File upload error code: ' . $err);
     }
     
     $fileName = $_FILES[$fileKey]['name'];
@@ -99,7 +109,16 @@ function handleDocUpload($fileKey, $prefix = 'doc_') {
     }
     
     if ($_FILES[$fileKey]['error'] !== UPLOAD_ERR_OK) {
-        throw new Exception('File upload error: ' . $_FILES[$fileKey]['error']);
+        $err = $_FILES[$fileKey]['error'];
+        $maxSizeStr = ini_get('upload_max_filesize') ?: '2M';
+        if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
+            throw new Exception("File upload failed: Image exceeds server upload size limit ($maxSizeStr). Please compress or choose a smaller image.");
+        } elseif ($err === UPLOAD_ERR_PARTIAL) {
+            throw new Exception("File upload failed: File was only partially uploaded. Please try again.");
+        } elseif ($err === UPLOAD_ERR_NO_TMP_DIR || $err === UPLOAD_ERR_CANT_WRITE) {
+            throw new Exception("File upload failed: Server disk or temporary folder permission error.");
+        }
+        throw new Exception('File upload error code: ' . $err);
     }
     
     $fileName = $_FILES[$fileKey]['name'];
@@ -300,7 +319,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 throw new Exception('Staff Name and Role are required.');
             }
 
-            if (isset($_FILES['photo_file']) && $_FILES['photo_file']['error'] == UPLOAD_ERR_OK) {
+            if (isset($_FILES['photo_file']) && $_FILES['photo_file']['error'] !== UPLOAD_ERR_NO_FILE) {
                 $uploaded = handleFileUpload('photo_file', 'staff_');
                 if ($uploaded) {
                     $photo = $uploaded;
@@ -337,7 +356,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $photo = '';
             }
 
-            if (isset($_FILES['photo_file']) && $_FILES['photo_file']['error'] == UPLOAD_ERR_OK) {
+            if (isset($_FILES['photo_file']) && $_FILES['photo_file']['error'] !== UPLOAD_ERR_NO_FILE) {
                 $uploaded = handleFileUpload('photo_file', 'staff_');
                 if ($uploaded) {
                     $photo = $uploaded;
@@ -1656,11 +1675,18 @@ $inqTrend = [];
 $facultyLabels = [];
 $facultyData = [];
 $uploadedFiles = [];
+$dbPlacements = [];
 
 // Check if database is active
 if (!isset($pdo) || !$pdo) {
     $alert = ['type' => 'warning', 'msg' => 'Database is not connected (' . htmlspecialchars($dbError ?? 'Check config.php') . '). Please update your database credentials in config.php.'];
+    $dbPlacements = fetchAllPlacements(null);
 } else {
+    try {
+        $dbPlacements = fetchAllPlacements($pdo);
+    } catch (\Throwable $e) {
+        $dbPlacements = fetchAllPlacements(null);
+    }
     // Fetch totals & lists
     try {
         $totalEnrollments = $pdo->query('SELECT COUNT(*) FROM enrollments')->fetchColumn() ?: 0;
@@ -2027,6 +2053,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="card-header bg-white border-0 py-3">
                 <ul class="nav nav-pills card-header-pills" id="adminTabs" role="tablist" style="gap: 5px; flex-wrap: wrap;">
                     <li class="nav-item"><button class="nav-link active fw-bold px-3 rounded-pill btn-sm" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview-panel" type="button" role="tab">Overview</button></li>
+                    <li class="nav-item"><button class="nav-link fw-bold px-3 rounded-pill btn-sm text-white" id="placements-tab" data-bs-toggle="tab" data-bs-target="#placements-panel" type="button" role="tab" style="background: linear-gradient(135deg, #0f172a, #4f46e5);"><i class="fa-solid fa-user-graduate me-1 text-info"></i>Student Placements (<?= count($dbPlacements) ?>)</button></li>
                     <li class="nav-item"><button class="nav-link fw-bold px-3 rounded-pill btn-sm" id="enrollments-tab" data-bs-toggle="tab" data-bs-target="#enrollments-panel" type="button" role="tab">Enrollments</button></li>
                     <li class="nav-item"><button class="nav-link fw-bold px-3 rounded-pill btn-sm" id="inquiries-tab" data-bs-toggle="tab" data-bs-target="#inquiries-panel" type="button" role="tab">Inquiries</button></li>
                     <li class="nav-item"><button class="nav-link fw-bold px-3 rounded-pill btn-sm" id="subscribers-tab" data-bs-toggle="tab" data-bs-target="#subscribers-panel" type="button" role="tab">Subscribers</button></li>
@@ -2146,6 +2173,9 @@ require_once __DIR__ . '/includes/header.php';
                             </div>
                         </div>
                     </div>
+
+                    <!-- STUDENT PLACEMENT & PROGRESS PANEL -->
+                    <?php require_once __DIR__ . '/includes/placements_panel.php'; ?>
 
                     <!-- ENROLLMENTS TAB -->
                     <div class="tab-pane fade" id="enrollments-panel" role="tabpanel">
@@ -3323,7 +3353,8 @@ require_once __DIR__ . '/includes/header.php';
                                         <tr><td colspan="8" class="text-center text-muted py-5"><i class="fa-regular fa-folder-open fs-2 mb-2 d-block"></i>No staff or counselors recorded yet.</td></tr>
                                     <?php else: ?>
                                         <?php foreach ($dbTeamMembers as $tm): 
-                                            $tmPhoto = !empty($tm['photo']) ? $tm['photo'] : 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
+                                            $rawTmPhoto = $tm['photo'] ?? '';
+                                            $tmPhoto = !empty($rawTmPhoto) ? ((strpos($rawTmPhoto, 'http') === 0 || strpos($rawTmPhoto, '/') === 0) ? $rawTmPhoto : ('../' . ltrim($rawTmPhoto, '/'))) : 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
                                             $isTiti = stripos($tm['qualification'] ?? '', 'TITI') !== false;
                                             $isQeac = stripos($tm['qualification'] ?? '', 'QEAC') !== false;
                                         ?>
@@ -3377,87 +3408,112 @@ require_once __DIR__ . '/includes/header.php';
                                                     </div>
                                                 </td>
                                             </tr>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
 
-                                            <!-- EDIT STAFF MEMBER MODAL -->
-                                            <div class="modal fade" id="editStaffModal<?= $tm['id'] ?>" tabindex="-1" aria-hidden="true">
-                                                <div class="modal-dialog modal-dialog-centered modal-lg">
-                                                    <div class="modal-content border-0 rounded-4">
-                                                        <form method="POST" enctype="multipart/form-data">
-                                                            <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
-                                                            <input type="hidden" name="action" value="edit_team_member">
-                                                            <input type="hidden" name="id" value="<?= $tm['id'] ?>">
-                                                            <div class="modal-header bg-primary text-white py-3">
-                                                                <h5 class="modal-title fw-bold text-white"><i class="fa-solid fa-pen-to-square me-2"></i>Edit Staff Member #<?= $tm['id'] ?></h5>
-                                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                            </div>
-                                                            <div class="modal-body p-4">
-                                                                <div class="row g-3">
-                                                                    <div class="col-12 col-md-6 form-group">
-                                                                        <label class="form-label fw-semibold small">Full Name *</label>
-                                                                        <input type="text" name="name" class="form-control" value="<?= htmlspecialchars($tm['name']) ?>" required>
-                                                                    </div>
-                                                                    <div class="col-12 col-md-6 form-group">
-                                                                        <label class="form-label fw-semibold small">Role / Designation *</label>
-                                                                        <input type="text" name="role" class="form-control" value="<?= htmlspecialchars($tm['role']) ?>" required>
-                                                                    </div>
-                                                                    <div class="col-12 col-md-4 form-group">
-                                                                        <label class="form-label fw-semibold small">Department</label>
-                                                                        <input type="text" name="department" class="form-control" value="<?= htmlspecialchars($tm['department'] ?? 'Study in India') ?>" placeholder="e.g. Study in India">
-                                                                    </div>
-                                                                    <div class="col-12 col-md-4 form-group">
-                                                                        <label class="form-label fw-semibold small">Experience (Years)</label>
-                                                                        <input type="number" name="experience_years" class="form-control" value="<?= (int)($tm['experience_years'] ?? 0) ?>" min="0">
-                                                                    </div>
-                                                                    <div class="col-12 col-md-4 form-group">
-                                                                        <label class="form-label fw-semibold small">Display Order</label>
-                                                                        <input type="number" name="display_order" class="form-control" value="<?= (int)($tm['display_order'] ?? 0) ?>">
-                                                                    </div>
-                                                                    <div class="col-12 col-md-6 form-group">
-                                                                        <label class="form-label fw-semibold small">Qualifications (include TITI if applicable)</label>
-                                                                        <input type="text" name="qualification" class="form-control" value="<?= htmlspecialchars($tm['qualification'] ?? '') ?>" placeholder="e.g. TITI Certified Senior Counselor | M.A. Psychology">
-                                                                    </div>
-                                                                    <div class="col-12 col-md-6 form-group">
-                                                                        <label class="form-label fw-semibold small">Specialization Focus</label>
-                                                                        <input type="text" name="specialization" class="form-control" value="<?= htmlspecialchars($tm['specialization'] ?? '') ?>" placeholder="e.g. MBBS, Nursing, B.Tech">
-                                                                    </div>
-                                                                    <div class="col-12 col-md-6 form-group">
-                                                                        <label class="form-label fw-semibold small">Email Address</label>
-                                                                        <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($tm['email'] ?? '') ?>">
-                                                                    </div>
-                                                                    <div class="col-12 col-md-6 form-group">
-                                                                        <label class="form-label fw-semibold small">Phone / Mobile</label>
-                                                                        <input type="text" name="phone" class="form-control" value="<?= htmlspecialchars($tm['phone'] ?? '') ?>">
-                                                                    </div>
-                                                                    <div class="col-12 col-md-6 form-group">
-                                                                        <label class="form-label fw-semibold small">Photo URL</label>
-                                                                        <input type="text" name="photo" class="form-control" value="<?= htmlspecialchars($tm['photo'] ?? '') ?>">
-                                                                    </div>
-                                                                    <div class="col-12 col-md-6 form-group">
-                                                                        <label class="form-label fw-semibold small">Or Upload New Photo</label>
-                                                                        <input type="file" name="photo_file" class="form-control" accept="image/*">
-                                                                    </div>
-                                                                    <div class="col-12 form-group">
-                                                                        <label class="form-label fw-semibold small">Short Bio / Background</label>
-                                                                        <textarea name="bio" class="form-control" rows="3"><?= htmlspecialchars($tm['bio'] ?? '') ?></textarea>
-                                                                    </div>
-                                                                    <div class="col-12 form-group">
-                                                                        <div class="form-check form-switch mt-2">
-                                                                            <input class="form-check-input" type="checkbox" name="is_active" id="edit_active_<?= $tm['id'] ?>" <?= $tm['is_active'] ? 'checked' : '' ?>>
-                                                                            <label class="form-check-label fw-semibold small" for="edit_active_<?= $tm['id'] ?>">Active (Visible on Website)</label>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="modal-footer bg-light">
-                                                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancel</button>
-                                                                <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4">Save Changes</button>
-                                                            </div>
-                                                        </form>
+                    <!-- EDIT STAFF MEMBER MODALS (Placed outside table to prevent browser DOM parsing bugs) -->
+                    <?php if (!empty($dbTeamMembers)): ?>
+                        <?php foreach ($dbTeamMembers as $tm): 
+                            $rawTmPhotoModal = $tm['photo'] ?? '';
+                            $tmModalPhotoUrl = !empty($rawTmPhotoModal) ? ((strpos($rawTmPhotoModal, 'http') === 0 || strpos($rawTmPhotoModal, '/') === 0) ? $rawTmPhotoModal : ('../' . ltrim($rawTmPhotoModal, '/'))) : 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
+                        ?>
+                            <div class="modal fade" id="editStaffModal<?= $tm['id'] ?>" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-lg">
+                                    <div class="modal-content border-0 rounded-4">
+                                        <form method="POST" enctype="multipart/form-data">
+                                            <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
+                                            <input type="hidden" name="action" value="edit_team_member">
+                                            <input type="hidden" name="id" value="<?= $tm['id'] ?>">
+                                            <div class="modal-header bg-primary text-white py-3">
+                                                <h5 class="modal-title fw-bold text-white"><i class="fa-solid fa-pen-to-square me-2"></i>Edit Staff Member #<?= $tm['id'] ?></h5>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body p-4">
+                                                <div class="row g-3">
+                                                    <div class="col-12 col-md-6 form-group">
+                                                        <label class="form-label fw-semibold small">Full Name *</label>
+                                                        <input type="text" name="name" class="form-control" value="<?= htmlspecialchars($tm['name']) ?>" required>
+                                                    </div>
+                                                    <div class="col-12 col-md-6 form-group">
+                                                        <label class="form-label fw-semibold small">Role / Designation *</label>
+                                                        <input type="text" name="role" class="form-control" value="<?= htmlspecialchars($tm['role']) ?>" required>
+                                                    </div>
+                                                    <div class="col-12 col-md-4 form-group">
+                                                        <label class="form-label fw-semibold small">Department</label>
+                                                        <input type="text" name="department" class="form-control" value="<?= htmlspecialchars($tm['department'] ?? 'Study in India') ?>" placeholder="e.g. Study in India">
+                                                    </div>
+                                                    <div class="col-12 col-md-4 form-group">
+                                                        <label class="form-label fw-semibold small">Experience (Years)</label>
+                                                        <input type="number" name="experience_years" class="form-control" value="<?= (int)($tm['experience_years'] ?? 0) ?>" min="0">
+                                                    </div>
+                                                    <div class="col-12 col-md-4 form-group">
+                                                        <label class="form-label fw-semibold small">Display Order</label>
+                                                        <input type="number" name="display_order" class="form-control" value="<?= (int)($tm['display_order'] ?? 0) ?>">
+                                                    </div>
+                                                    <div class="col-12 col-md-6 form-group">
+                                                        <label class="form-label fw-semibold small">Qualifications (include TITI if applicable)</label>
+                                                        <input type="text" name="qualification" class="form-control" value="<?= htmlspecialchars($tm['qualification'] ?? '') ?>" placeholder="e.g. TITI Certified Senior Counselor | M.A. Psychology">
+                                                    </div>
+                                                    <div class="col-12 col-md-6 form-group">
+                                                        <label class="form-label fw-semibold small">Specialization Focus</label>
+                                                        <input type="text" name="specialization" class="form-control" value="<?= htmlspecialchars($tm['specialization'] ?? '') ?>" placeholder="e.g. MBBS, Nursing, B.Tech">
+                                                    </div>
+                                                    <div class="col-12 col-md-6 form-group">
+                                                        <label class="form-label fw-semibold small">Email Address</label>
+                                                        <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($tm['email'] ?? '') ?>">
+                                                    </div>
+                                                    <div class="col-12 col-md-6 form-group">
+                                                        <label class="form-label fw-semibold small">Phone / Mobile</label>
+                                                        <input type="text" name="phone" class="form-control" value="<?= htmlspecialchars($tm['phone'] ?? '') ?>">
+                                                    </div>
+                                                    
+                                                    <div class="col-12 col-md-4 text-center">
+                                                        <label class="form-label fw-semibold small d-block">Current Photo</label>
+                                                        <div class="position-relative d-inline-block">
+                                                            <img id="staff_preview_img_<?= $tm['id'] ?>" src="<?= htmlspecialchars($tmModalPhotoUrl) ?>" alt="<?= htmlspecialchars($tm['name']) ?>" class="rounded-circle object-fit-cover shadow-sm border" style="width: 80px; height: 80px;">
+                                                        </div>
+                                                        <div class="form-check mt-2 text-center">
+                                                            <input class="form-check-input" type="checkbox" name="remove_photo" value="1" id="remove_photo_<?= $tm['id'] ?>" onchange="var img = document.getElementById('staff_preview_img_<?= $tm['id'] ?>'); if(this.checked){ img.style.opacity = '0.25'; }else{ img.style.opacity = '1'; }">
+                                                            <label class="form-check-label extra-small text-danger fw-semibold" for="remove_photo_<?= $tm['id'] ?>">Remove photo</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-8">
+                                                        <div class="form-group mb-2">
+                                                            <label class="form-label fw-semibold small">Upload New Photo (JPG, PNG, WEBP)</label>
+                                                            <input type="file" name="photo_file" class="form-control" accept="image/*" onchange="previewStaffPhoto(this, 'staff_preview_img_<?= $tm['id'] ?>', 'remove_photo_<?= $tm['id'] ?>')">
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="form-label fw-semibold small">Or Photo URL</label>
+                                                            <input type="text" name="photo" class="form-control" value="<?= htmlspecialchars($tm['photo'] ?? '') ?>" placeholder="https://..." oninput="if(this.value){ document.getElementById('staff_preview_img_<?= $tm['id'] ?>').src = this.value; }">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-12 form-group">
+                                                        <label class="form-label fw-semibold small">Short Bio / Background</label>
+                                                        <textarea name="bio" class="form-control" rows="3"><?= htmlspecialchars($tm['bio'] ?? '') ?></textarea>
+                                                    </div>
+                                                    <div class="col-12 form-group">
+                                                        <div class="form-check form-switch mt-2">
+                                                            <input class="form-check-input" type="checkbox" name="is_active" id="edit_active_<?= $tm['id'] ?>" <?= $tm['is_active'] ? 'checked' : '' ?>>
+                                                            <label class="form-check-label fw-semibold small" for="edit_active_<?= $tm['id'] ?>">Active (Visible on Website)</label>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        <?php endforeach; ?>
-                                    <?php endif; ?>
+                                            <div class="modal-footer bg-light">
+                                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                                                <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4">Save Changes</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                                 </tbody>
                             </table>
                         </div>
@@ -3512,13 +3568,21 @@ require_once __DIR__ . '/includes/header.php';
                                                 <label class="form-label fw-semibold small">Phone / Mobile</label>
                                                 <input type="text" name="phone" class="form-control" placeholder="+977-9807765812">
                                             </div>
-                                            <div class="col-12 col-md-6 form-group">
-                                                <label class="form-label fw-semibold small">Photo URL</label>
-                                                <input type="text" name="photo" class="form-control" placeholder="https://example.com/photo.jpg">
+                                            <div class="col-12 col-md-4 text-center">
+                                                <label class="form-label fw-semibold small d-block">Photo Preview</label>
+                                                <div class="position-relative d-inline-block">
+                                                    <img id="add_staff_preview_img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80" alt="Preview" class="rounded-circle object-fit-cover shadow-sm border" style="width: 80px; height: 80px;">
+                                                </div>
                                             </div>
-                                            <div class="col-12 col-md-6 form-group">
-                                                <label class="form-label fw-semibold small">Or Upload Photo</label>
-                                                <input type="file" name="photo_file" class="form-control" accept="image/*">
+                                            <div class="col-12 col-md-8">
+                                                <div class="form-group mb-2">
+                                                    <label class="form-label fw-semibold small">Upload Photo (JPG, PNG, WEBP)</label>
+                                                    <input type="file" name="photo_file" class="form-control" accept="image/*" onchange="previewStaffPhoto(this, 'add_staff_preview_img')">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label fw-semibold small">Or Photo URL</label>
+                                                    <input type="text" name="photo" class="form-control" placeholder="https://example.com/photo.jpg" oninput="if(this.value){ document.getElementById('add_staff_preview_img').src = this.value; }">
+                                                </div>
                                             </div>
                                             <div class="col-12 form-group">
                                                 <label class="form-label fw-semibold small">Short Bio / Background</label>

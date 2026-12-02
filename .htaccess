@@ -63,7 +63,8 @@ RedirectMatch 403 ^/sessions(/.*)?$
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Force HTTPS across the entire website (compatible with Apache, Cloudflare & LiteSpeed)
+    # Force HTTPS across the live website (skip on localhost / 127.0.0.1 development)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?$ [NC]
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteCond %{HTTP:CF-Visitor} !https

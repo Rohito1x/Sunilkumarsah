@@ -40,18 +40,6 @@ if (!function_exists('loadEnvFile')) {
     }
 }
 
-// Auto-discover and load .env
-$envPaths = [
-    __DIR__ . '/.env',
-    dirname(__DIR__) . '/.env'
-];
-foreach ($envPaths as $ep) {
-    if (file_exists($ep)) {
-        loadEnvFile($ep);
-        break;
-    }
-}
-
 // 1. Environment & Host Detection
 $httpHost = $_SERVER['HTTP_HOST'] ?? '';
 $isCli = (php_sapi_name() === 'cli');
@@ -64,9 +52,21 @@ $isLocalhost = (
     || ($isCli && $isWindowsXampp)
 ) && !getenv('FORCE_PROD_DB');
 
+// Auto-discover and load .env.local (for local overrides) or .env (for production)
+$envPaths = $isLocalhost
+    ? [__DIR__ . '/.env.local', dirname(__DIR__) . '/.env.local']
+    : [__DIR__ . '/.env', dirname(__DIR__) . '/.env'];
+
+foreach ($envPaths as $ep) {
+    if (file_exists($ep)) {
+        loadEnvFile($ep);
+        break;
+    }
+}
+
 // 2. Database Configuration
-if ($isLocalhost && !getenv('DB_NAME')) {
-    // Local development settings (XAMPP on Windows without .env override)
+if ($isLocalhost) {
+    // Local development settings (XAMPP on Windows; optionally overridden via .env.local)
     define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
     define('DB_PORT', getenv('DB_PORT') ?: '3306');
     define('DB_NAME', getenv('DB_NAME') ?: getenv('DB_DATABASE') ?: 'vision_point_db');
@@ -88,3 +88,19 @@ define('DEV_MODE', getenv('PHP_DEV') === '1' || getenv('APP_DEBUG') === 'true');
 // 4. Admin Security & Session settings
 define('ADMIN_EMAIL', getenv('ADMIN_EMAIL') ?: 'admin@visionpoint.edu.np');
 define('SESSION_LIFETIME', (int)(getenv('SESSION_LIFETIME') ?: 86400 * 7));
+
+// 5. Dynamic Base URL Helper (works seamlessly in root domain and localhost subfolders)
+if (!function_exists('appUrl')) {
+    function appUrl(string $path = ''): string {
+        $projectRoot = str_replace('\\', '/', realpath(__DIR__) ?: __DIR__);
+        $docRootRaw = isset($_SERVER['DOCUMENT_ROOT']) ? realpath($_SERVER['DOCUMENT_ROOT']) : '';
+        $docRoot = $docRootRaw ? str_replace('\\', '/', $docRootRaw) : '';
+        $base = '/';
+        if ($docRoot !== '' && strpos($projectRoot, $docRoot) === 0) {
+            $rel = substr($projectRoot, strlen($docRoot));
+            $base = ($rel === false || $rel === '') ? '/' : ('/' . trim($rel, '/') . '/');
+        }
+        $base = str_replace(' ', '%20', $base);
+        return $base . ltrim($path, '/');
+    }
+}
